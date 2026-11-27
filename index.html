@@ -1954,7 +1954,10 @@ $('photoSave').addEventListener('click', () => {
 $('gpill').addEventListener('click', () => { gatherAll(); $('gpill').hidden = true; });
 $('tRealH').addEventListener('click', () => { realHour = true; syncHour(); });
 $('tHitos').addEventListener('click', () => { for (const h of HITOS) hitos[h.id] = hitos[h.id] || now(); updateUI(); save(); toast('Todo desbloqueado'); });
-$('mTest').addEventListener('click', () => { openOnly(testPanel); updateUI(); });
+/* el menú de pruebas solo aparece si se abre el juego con ?pruebas en la dirección */
+const testMode = /[?&]pruebas\b/.test(location.search);
+$('mTest').hidden = !testMode;
+$('mTest').addEventListener('click', () => { if (testMode) { openOnly(testPanel); updateUI(); } });
 $('mCenter').addEventListener('click', () => { closePanels(); centerView(); });
 $('reset').addEventListener('click', () => { $('confirmRow').hidden = false; $('resetRow').hidden = true; });
 $('resetNo').addEventListener('click', closePanels);
